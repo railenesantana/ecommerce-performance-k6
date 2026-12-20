@@ -162,3 +162,33 @@ Execução do modelo fechado:
 - Maior número de usuários virtuais: 5.
 
 Os resultados representam a execução local realizada durante o desenvolvimento do projeto e podem variar conforme o ambiente e a carga aplicada.
+
+## Análise de desempenho dos endpoints
+
+Foram realizados testes de carga com K6 em dois grupos de endpoints.
+
+### Análise de latência
+
+| Endpoint | Tempo médio | P95 |
+|---|---:|---:|
+| GET /products | 272,39 ms | 812,29 ms |
+| GET /search/products | 449,29 ms | 2015,95 ms |
+
+- Total de requisições: 2.362
+- Checks aprovados: 100%
+- Falhas HTTP: 0%
+
+### Análise de erros
+
+| Endpoint | Taxa de erros | Tempo médio |
+|---|---:|---:|
+| GET /orders | 14,24% | 63,19 ms |
+
+- Total de requisições: 1.883
+- Erros observados: 268
+- Relatório: endpoint-analysis.html
+
+### Relatórios HTML
+
+- `latency-analysis.html`: análise de latência.
+- `endpoint-analysis.html`: análise de erros.
