@@ -73,3 +73,92 @@ npm test
 ```
 
 Os testes usam Jest e Supertest e executam localmente sem serviços externos.
+
+---
+
+ 
+
+## Testes de performance com K6
+
+Este projeto contém cenários de testes de performance automatizados utilizando K6, com foco na avaliação de autenticação, listagem de produtos e cadastro de usuários.
+
+### Estrutura dos testes
+
+```text
+test/k6/
+├── data/
+│   └── users.json
+├── modules/
+│   ├── auth.js
+│   ├── metrics.js
+│   ├── products.js
+│   ├── register.js
+│   └── test-data.js
+└── scenarios/
+    ├── closed-model.js
+    ├── open-model.js
+    └── registration.js
+```
+
+### Requisitos implementados
+
+| Requisito | Implementação |
+|---|---|
+| Ramp-up e ramp-down | `closed-model.js`, através de `stages` |
+| Think time | `sleep()` nos cenários |
+| Checks | Validação das respostas HTTP |
+| Thresholds | Limites de erro e latência |
+| Dados dinâmicos | `register.js`, com e-mails únicos |
+| Reutilização de dados | Token JWT reutilizado após `setup()` |
+| Variáveis de ambiente | `BASE_URL`, `USER_EMAIL` e `USER_PASSWORD` |
+| Dados externos | `users.json` e `SharedArray` |
+| Setup | Função `setup()` nos modelos de carga |
+| Métricas customizadas | `metrics.js` |
+| Modelo fechado | `closed-model.js` |
+| Modelo aberto | `open-model.js`, com `constant-arrival-rate` |
+| Modularização | Separação entre módulos, dados e cenários |
+
+### Execução dos testes
+
+Com a API em execução na porta 3000, execute os comandos na raiz do projeto.
+
+**Modelo fechado:**
+
+```bash
+k6 run -e BASE_URL=http://localhost:3000 -e USER_EMAIL=admin@ecommerce.local -e USER_PASSWORD=123456 test/k6/scenarios/closed-model.js
+```
+
+**Modelo aberto:**
+
+```bash
+k6 run -e BASE_URL=http://localhost:3000 -e USER_EMAIL=admin@ecommerce.local -e USER_PASSWORD=123456 test/k6/scenarios/open-model.js
+```
+
+**Teste de cadastro:**
+
+```bash
+k6 run -e BASE_URL=http://localhost:3000 test/k6/scenarios/registration.js
+```
+
+### Relatório HTML
+
+Para gerar o dashboard HTML:
+
+```bash
+K6_WEB_DASHBOARD=true K6_WEB_DASHBOARD_EXPORT=summary.html k6 run -e BASE_URL=http://localhost:3000 -e USER_EMAIL=admin@ecommerce.local -e USER_PASSWORD=123456 test/k6/scenarios/closed-model.js
+```
+
+O arquivo `summary.html` é gerado na raiz do projeto e pode ser aberto em um navegador.
+
+### Resultados obtidos
+
+Execução do modelo fechado:
+
+- Checks aprovados: 100% (431 verificações).
+- Requisições HTTP: 287.
+- Taxa de falhas HTTP: 0%.
+- Tempo médio de resposta: 31,33 ms.
+- Percentil 95 (P95): 62,61 ms.
+- Maior número de usuários virtuais: 5.
+
+Os resultados representam a execução local realizada durante o desenvolvimento do projeto e podem variar conforme o ambiente e a carga aplicada.

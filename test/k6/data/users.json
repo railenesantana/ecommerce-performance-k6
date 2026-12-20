@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Usuario Teste 1",
+    "email": "teste1@example.com",
+    "password": "123456"
+  },
+  {
+    "name": "Usuario Teste 2",
+    "email": "teste2@example.com",
+    "password": "123456"
+  },
+  {
+    "name": "Usuario Teste 3",
+    "email": "teste3@example.com",
+    "password": "123456"
+  }
+]
